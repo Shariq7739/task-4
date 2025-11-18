@@ -1,0 +1,215 @@
+/* == Base reset & helpful defaults == */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px; /* base - will scale via media query */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  line-height: 1.45;
+  overflow-x: hidden; /* helps avoid accidental horizontal scroll */
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* == Layout helpers == */
+.container {
+  width: 100%;
+  max-width: 1200px; /* desktop max width */
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+/* fluid columns using flex/grid on desktop */
+.row {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  flex-wrap: nowrap; /* will change in media query */
+}
+
+.col {
+  flex: 1 1 0;
+  min-width: 0; /* prevents overflow when children wide */
+}
+
+/* Example: a two-column main/aside layout */
+.main {
+  flex: 2 1 0;
+}
+.aside {
+  flex: 1 1 0;
+}
+
+/* == Images & media == */
+img,
+picture,
+video,
+iframe {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+/* Prevent super-wide elements from creating horizontal scroll */
+img.long-image {
+  width: 100%;
+  height: auto;
+}
+
+/* == Typography == */
+h1, h2, h3, h4, h5 {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  line-height: 1.15;
+}
+
+p {
+  margin: 0 0 1rem 0;
+}
+
+/* == Navigation (desktop horizontal) == */
+/* HTML structure expected example:
+<nav class="site-nav">
+  <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">☰</button>
+  <ul id="nav-links" class="nav-links">
+    <li><a href="#">Home</a></li>
+    ...
+  </ul>
+</nav>
+*/
+.site-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  text-decoration: none;
+  padding: 0.5rem 0.6rem;
+  display: inline-block;
+}
+
+/* nav toggle button hidden on desktop */
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.25rem;
+}
+
+/* == Cards / panels == */
+.card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 1rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  overflow: hidden;
+}
+
+/* == Forms == */
+input, textarea, select, button {
+  font: inherit;
+}
+
+/* == Utility classes == */
+.hidden-mobile {
+  display: block;
+}
+
+/* ========================= */
+/* MOBILE: max-width 768px  */
+/* ========================= */
+@media (max-width: 768px) {
+
+  /* slightly smaller root font-size for better fit */
+  html { font-size: 15px; }
+  body { padding-bottom: 3rem; }
+
+  /* stack rows vertically */
+  .row {
+    display: block;
+    gap: 0;
+  }
+  .col, .main, .aside {
+    width: 100%;
+    margin-bottom: 1rem;
+  }
+
+  /* reduce paddings and margins to save vertical space */
+  .container { padding-left: 0.75rem; padding-right: 0.75rem; }
+  .card { padding: 0.75rem; border-radius: 6px; }
+
+  /* typography adjustments */
+  h1 { font-size: 1.35rem; }
+  h2 { font-size: 1.15rem; }
+  p { font-size: 0.95rem; }
+
+  /* images: make sure they don't overflow and keep aspect */
+  img, video, iframe { width: 100%; height: auto; }
+
+  /* NAV: collapse into stacked vertical menu */
+  .nav-toggle { display: inline-block; cursor: pointer; }
+  .nav-links {
+    display: none; /* hidden by default, toggled by JS or CSS hack */
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+    margin-top: 0.5rem;
+    background: transparent;
+  }
+  .nav-links li {
+    border-top: 1px solid rgba(0,0,0,0.06);
+  }
+  .nav-links a {
+    display: block;
+    padding: 0.85rem 0;
+  }
+
+  /* Optional: if you prefer a CSS-only checkbox toggle
+     use .nav-links.open to show the menu (JS will toggle class) */
+  .nav-links.open {
+    display: flex;
+  }
+
+  /* Reduce any fixed width elements - make them 100% */
+  .fixed-width, .sidebar, .promo {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* prevent long words/URLs from overflowing containers */
+  .break-word {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  /* hide some less-important elements on small screens */
+  .hidden-mobile { display: none !important; }
+}
+
+/* extra small phones: tweak font and spacing */
+@media (max-width: 480px) {
+  html { font-size: 14px; }
+  .container { padding-left: 0.5rem; padding-right: 0.5rem; }
+  .nav-toggle { font-size: 1.4rem; }
+}
